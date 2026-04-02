@@ -1,0 +1,11 @@
+{
+  "dataset_name": "benjamin-paine/imagenet-1k-256x256",
+  "split": "train",
+  "count_requested": 1000,
+  "count_written": 1000,
+  "output_dir": "/ocean/projects/cis260009p/nmalik1/llmsys_project/pytorch-image-models/data/imagenet_hf_1k",
+  "class_count": 1,
+  "classes": {
+    "tench_Tinca_tinca": 1000
+  }
+}

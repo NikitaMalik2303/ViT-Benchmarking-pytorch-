@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "device": "cuda",
+    "dtype": "float32",
+    "batch_size": 4,
+    "image_size": 2048,
+    "steps": 50,
+    "warmup_steps": 10,
+    "flash_attention_for_attention_layer": true,
+    "patch_size": 16,
+    "embed_dim": 768,
+    "max_seq_len": 512,
+    "data_dir": "/ocean/projects/cis260009p/nmalik1/llmsys_project/pytorch-image-models/data",
+    "pytorch": "2.5.1+cu121",
+    "cuda_version": "12.1",
+    "time_plot": "profiler_basic_layers/basic_layers_img2048_flash1_time.png",
+    "memory_plot": "profiler_basic_layers/basic_layers_img2048_flash1_memory.png"
+  },
+  "results": [
+    {
+      "name": "linear",
+      "mean_loss": 0.0023824251489713787,
+      "elapsed_sec": 0.457215,
+      "ms_per_step": 9.144294,
+      "model_summary": {
+        "name": "linear",
+        "forward_total_ms": 264.706203,
+        "forward_avg_ms": 4.41177,
+        "forward_calls": 60,
+        "backward_total_ms": 314.113276,
+        "backward_avg_ms": 5.235221,
+        "backward_calls": 60,
+        "forward_memory_total_mb": 1448.15428,
+        "forward_memory_avg_mb": 24.135905,
+        "forward_memory_peak_mb": 32.125488,
+        "backward_memory_total_mb": 0.0,
+        "backward_memory_avg_mb": 0.0,
+        "backward_memory_peak_mb": 0.0,
+        "total_ms": 578.81948
+      },
+      "layer_summaries": [
+        {
+          "name": "layer",
+          "forward_total_ms": 197.211777,
+          "forward_avg_ms": 3.286863,
+          "forward_calls": 60,
+          "backward_total_ms": 9.583104,
+          "backward_avg_ms": 0.159718,
+          "backward_calls": 60,
+          "forward_memory_total_mb": 1448.125,
+          "forward_memory_avg_mb": 24.135417,
+          "forward_memory_peak_mb": 32.125,
+          "backward_memory_total_mb": 0.0,
+          "backward_memory_avg_mb": 0.0,
+          "backward_memory_peak_mb": 0.0,
+          "total_ms": 206.794881
+        }
+      ],
+      "chrome_trace": "profiler_basic_layers/linear_flash1.json",
+      "profiler_table": "profiler_basic_layers/linear_flash1_ops.txt"
+    },
+    {
+      "name": "embedding",
+      "mean_loss": 0.9919259738922119,
+      "elapsed_sec": 0.467191,
+      "ms_per_step": 9.343821,
+      "model_summary": {
+        "name": "embedding",
+        "forward_total_ms": 322.205473,
+        "forward_avg_ms": 5.370091,
+        "forward_calls": 60,
+        "backward_total_ms": 240.527741,
+        "backward_avg_ms": 4.008796,
+        "backward_calls": 60,
+        "forward_memory_total_mb": 360.02928,
+        "forward_memory_avg_mb": 6.000488,
+        "forward_memory_peak_mb": 6.000488,
+        "backward_memory_total_mb": 5400.0,
+        "backward_memory_avg_mb": 90.0,
+        "backward_memory_peak_mb": 90.0,
+        "total_ms": 562.733214
+      },
+      "layer_summaries": [
+        {
+          "name": "layer",
+          "forward_total_ms": 174.20348,
+          "forward_avg_ms": 2.903391,
+          "forward_calls": 60,
+          "backward_total_ms": 10.256704,
+          "backward_avg_ms": 0.170945,
+          "backward_calls": 60,
+          "forward_memory_total_mb": 360.0,
+          "forward_memory_avg_mb": 6.0,
+          "forward_memory_peak_mb": 6.0,
+          "backward_memory_total_mb": 0.0,
+          "backward_memory_avg_mb": 0.0,
+          "backward_memory_peak_mb": 0.0,
+          "total_ms": 184.460184
+        }
+      ],
+      "chrome_trace": "profiler_basic_layers/embedding_flash1.json",
+      "profiler_table": "profiler_basic_layers/embedding_flash1_ops.txt"
+    },
+    {
+      "name": "layernorm",
+      "mean_loss": 0.9398847484588623,
+      "elapsed_sec": 0.187973,
+      "ms_per_step": 3.759464,
+      "model_summary": {
+        "name": "layernorm",
+        "forward_total_ms": 48.08928,
+        "forward_avg_ms": 0.801488,
+        "forward_calls": 60,
+        "backward_total_ms": 75.245376,
+        "backward_avg_ms": 1.25409,
+        "backward_calls": 60,
+        "forward_memory_total_mb": 360.96678,
+        "forward_memory_avg_mb": 6.016113,
+        "forward_memory_peak_mb": 6.016113,
+        "backward_memory_total_mb": 0.0,
+        "backward_memory_avg_mb": 0.0,
+        "backward_memory_peak_mb": 0.0,
+        "total_ms": 123.334656
+      },
+      "layer_summaries": [
+        {
+          "name": "layer",
+          "forward_total_ms": 16.073408,
+          "forward_avg_ms": 0.26789,
+          "forward_calls": 60,
+          "backward_total_ms": 8.993504,
+          "backward_avg_ms": 0.149892,
+          "backward_calls": 60,
+          "forward_memory_total_mb": 360.9375,
+          "forward_memory_avg_mb": 6.015625,
+          "forward_memory_peak_mb": 6.015625,
+          "backward_memory_total_mb": 0.0,
+          "backward_memory_avg_mb": 0.0,
+          "backward_memory_peak_mb": 0.0,
+          "total_ms": 25.066912
+        }
+      ],
+      "chrome_trace": "profiler_basic_layers/layernorm_flash1.json",
+      "profiler_table": "profiler_basic_layers/layernorm_flash1_ops.txt"
+    },
+    {
+      "name": "dropout",
+      "mean_loss": 0.006522477008402348,
+      "elapsed_sec": 0.180679,
+      "ms_per_step": 3.613578,
+      "model_summary": {
+        "name": "dropout",
+        "forward_total_ms": 57.480544,
+        "forward_avg_ms": 0.958009,
+        "forward_calls": 60,
+        "backward_total_ms": 66.622528,
+        "backward_avg_ms": 1.110375,
+        "backward_calls": 60,
+        "forward_memory_total_mb": 480.02928,
+        "forward_memory_avg_mb": 8.000488,
+        "forward_memory_peak_mb": 8.000488,
+        "backward_memory_total_mb": 0.0,
+        "backward_memory_avg_mb": 0.0,
+        "backward_memory_peak_mb": 0.0,
+        "total_ms": 124.103071
+      },
+      "layer_summaries": [
+        {
+          "name": "layer",
+          "forward_total_ms": 24.935616,
+          "forward_avg_ms": 0.415594,
+          "forward_calls": 60,
+          "backward_total_ms": 15.361696,
+          "backward_avg_ms": 0.256028,
+          "backward_calls": 60,
+          "forward_memory_total_mb": 480.0,
+          "forward_memory_avg_mb": 8.0,
+          "forward_memory_peak_mb": 8.0,
+          "backward_memory_total_mb": 240.0,
+          "backward_memory_avg_mb": 4.0,
+          "backward_memory_peak_mb": 4.0,
+          "total_ms": 40.297312
+        }
+      ],
+      "chrome_trace": "profiler_basic_layers/dropout_flash1.json",
+      "profiler_table": "profiler_basic_layers/dropout_flash1_ops.txt"
+    },
+    {
+      "name": "attention",
+      "mean_loss": 0.0007987574464641511,
+      "elapsed_sec": 0.525291,
+      "ms_per_step": 10.505819,
+      "model_summary": {
+        "name": "attention",
+        "forward_total_ms": 96.606496,
+        "forward_avg_ms": 1.610108,
+        "forward_calls": 60,
+        "backward_total_ms": 245.047455,
+        "backward_avg_ms": 4.084124,
+        "backward_calls": 60,
+        "forward_memory_total_mb": 1803.77928,
+        "forward_memory_avg_mb": 30.062988,
+        "forward_memory_peak_mb": 30.062988,
+        "backward_memory_total_mb": 0.0,
+        "backward_memory_avg_mb": 0.0,
+        "backward_memory_peak_mb": 0.0,
+        "total_ms": 341.653951
+      },
+      "layer_summaries": [
+        {
+          "name": "layer",
+          "forward_total_ms": 79.904192,
+          "forward_avg_ms": 1.331737,
+          "forward_calls": 60,
+          "backward_total_ms": 9.649952,
+          "backward_avg_ms": 0.160833,
+          "backward_calls": 60,
+          "forward_memory_total_mb": 1803.75,
+          "forward_memory_avg_mb": 30.0625,
+          "forward_memory_peak_mb": 30.0625,
+          "backward_memory_total_mb": 0.0,
+          "backward_memory_avg_mb": 0.0,
+          "backward_memory_peak_mb": 0.0,
+          "total_ms": 89.554144
+        }
+      ],
+      "chrome_trace": "profiler_basic_layers/attention_flash1.json",
+      "profiler_table": "profiler_basic_layers/attention_flash1_ops.txt"
+    }
+  ]
+}
